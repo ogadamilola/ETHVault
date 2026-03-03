@@ -25,7 +25,9 @@ export function Navbar() {
     connectWallet,
     disconnectWallet,
     isConnected,
-    networkName,
+    ethBalance,
+    dETHBalance,
+    sETHBalance,
     refreshBalances,
   } = useWeb3()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -113,7 +115,20 @@ export function Navbar() {
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <div className="hidden lg:flex items-center space-x-3 bg-lightblue-50 px-4 py-2 rounded-lg">
-                          
+                          <div className="grid grid-cols-3 gap-3 text-xs text-lightblue-800">
+                            <div className="flex flex-col">
+                              <span className="text-lightblue-500">ETH</span>
+                              <span className="font-semibold">{formatBalance(ethBalance)}</span>
+                            </div>
+                            <div className="flex flex-col">
+                              <span className="text-lightblue-500">dETH</span>
+                              <span className="font-semibold">{formatBalance(dETHBalance)}</span>
+                            </div>
+                            <div className="flex flex-col">
+                              <span className="text-lightblue-500">sETH</span>
+                              <span className="font-semibold">{formatBalance(sETHBalance)}</span>
+                            </div>
+                          </div>
                           <Button
                             variant="ghost"
                             size="icon"
@@ -181,10 +196,27 @@ export function Navbar() {
                           {account ? `${account.substring(0, 6)}...${account.substring(account.length - 4)}` : ""}
                         </div>
 
-                      
+                        <div className="rounded-md bg-lightblue-50 p-3 text-sm">
+                          <div className="mb-2 flex items-center justify-between">
+                            <span className="text-lightblue-600">ETH</span>
+                            <span className="font-semibold text-lightblue-900">{formatBalance(ethBalance)}</span>
+                          </div>
+                          <div className="mb-2 flex items-center justify-between">
+                            <span className="text-lightblue-600">dETH</span>
+                            <span className="font-semibold text-lightblue-900">{formatBalance(dETHBalance)}</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-lightblue-600">sETH</span>
+                            <span className="font-semibold text-lightblue-900">{formatBalance(sETHBalance)}</span>
+                          </div>
+                        </div>
                       </div>
 
                       <DropdownMenuSeparator />
+                      <DropdownMenuItem onClick={handleRefresh} disabled={isRefreshing} className="cursor-pointer">
+                        <RefreshCw className={`mr-2 h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
+                        Refresh Balances
+                      </DropdownMenuItem>
                       <DropdownMenuItem
                         onClick={disconnectWallet}
                         className="cursor-pointer text-red-500 focus:text-red-500"
@@ -224,7 +256,25 @@ export function Navbar() {
                   <DropdownMenuContent align="end" className="w-56">
                     <DropdownMenuLabel>Wallet Balances</DropdownMenuLabel>
                     <DropdownMenuSeparator />
+                    <div className="px-2 py-2 text-sm">
+                      <div className="mb-2 flex items-center justify-between">
+                        <span className="text-lightblue-600">ETH</span>
+                        <span className="font-semibold text-lightblue-900">{formatBalance(ethBalance)}</span>
+                      </div>
+                      <div className="mb-2 flex items-center justify-between">
+                        <span className="text-lightblue-600">dETH</span>
+                        <span className="font-semibold text-lightblue-900">{formatBalance(dETHBalance)}</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-lightblue-600">sETH</span>
+                        <span className="font-semibold text-lightblue-900">{formatBalance(sETHBalance)}</span>
+                      </div>
+                    </div>
                     <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={handleRefresh} disabled={isRefreshing} className="cursor-pointer">
+                      <RefreshCw className={`mr-2 h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`} />
+                      Refresh Balances
+                    </DropdownMenuItem>
                     <DropdownMenuItem onClick={disconnectWallet} className="cursor-pointer text-red-500">
                       <LogOut className="mr-2 h-4 w-4" />
                       Disconnect Wallet
